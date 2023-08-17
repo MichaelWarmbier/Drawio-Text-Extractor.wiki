@@ -19,12 +19,16 @@ Written by Michael Warmbier
 
 &#9;Each variable described here is _global_ within the only file containing code, `app.js`.
 
-`const args = process.argv`: stores the arguments provided by the terminal input.<br>
-`const type = { .. }`: used in place of TypeScript's `enum` to store the file type being returned by the program.<br>
-`let returnType`: stores the current file type to be returned by the program (intended data: `Object.type`).<br>
-`let fileName`: stores each file name being used by the program (intended data: `string[]`).<br>
-`const readFileAsync = promisify(fs.readFile)`: stores `async` vraiant of `fs.readFile`.<br>
-`const writeFileAsync = promisify(fs.writeFile)`: stores `async` vraiant of `fs.writeFile`.<br>
+`let returnType`: stores the current file type to be returned by the program (intended data: `Object.type`). [`type`]<br>
+`let fileName`: stores each file name being used by the program. [`string[]`]<br>
+`let totalfiltered`: used to record the total number of values filtered by the RegEx argument. [`Int`]<br>
+`let filteredArgument`: stores the RegEx argument to be used to filter results. [`RegEx`]<br>
+`const tempLabel = '[FILE LABEL]: `: Used for separating the results by file. <br>
+`const args = process.argv`: stores the arguments provided by the terminal input. <br>
+`const type = { .. }`: used in place of TypeScript's `enum` to store the file type being returned by the program. <br>
+`const clr = { .. }`: used to store ANSI codes for terminal colors. <br>
+`const readFileAsync = promisify(fs.readFile)`: stores `async` vraiant of `fs.readFile`. <br>
+`const writeFileAsync = promisify(fs.writeFile)`: stores `async` vraiant of `fs.writeFile`. <br>
 
 <br>
 
@@ -71,7 +75,7 @@ The flow of logic for the application is as follows:
 **Description**: Loads arguments into associated global variables, including the list of files to interact with<br>
 **Arguments**: N/A<br>
 **Returns**: `Void`<br>
-**Handled Errors**: None<br>
+**Handled Errors**: [05](##Errors)<br>
 **Async**: No<br>
 
 ### `scanDir(folder, deep=false, first=true)`
@@ -90,19 +94,19 @@ The flow of logic for the application is as follows:
 **Handled Errors**: None<br>
 **Async**: No<br>
 
-### `cleanText(textList)`
+### `cleanText(textList, i)`
 
 **Description**: Removes all HTML/XML elements from the `string` items within the provided list<br>
-**Arguments**: `textList:`string[]`(any)<br>
+**Arguments**: `textList:`string[]`(any), `i`:`int`(any)<br>
 **Returns**: `string[]`<br>
 **Handled Errors**: None<br>
 **Async**: No<br>
 
-### `rotateArray(arr)`
+### `formatExcelArray(arr)`
 
-**Description**: 'Rotates' array by logically transforming it from a 1D list into a 2D list, while moving items to only `arr[x][0]`<br>
-**Arguments**: `arr`:`auto(any)<br>
-**Returns**: `auto[]`<br>
+**Description**: Formats array for use in exporting to an Excel file and CLI output<br>
+**Arguments**: `arr`:`string(any)<br>
+**Returns**: `string[]`<br>
 **Handled Errors**: None<br>
 **Async**: No<br>
 
@@ -129,4 +133,7 @@ The flow of logic for the application is as follows:
 **Fatal**: Yes<br>
 ### `04: Unable to save Result.<type>`
 **Description**: Error encountered during the `convertToReturnType()` function.<br>
+**Fatal**: Yes<br>
+### `05: Invalid RegEx.<type>`
+**Description**: RegEx string was deemed invalid to a fatal degree.<br>
 **Fatal**: Yes<br>
