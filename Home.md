@@ -1,4 +1,4 @@
-## Drawio-Text-Extractor V1.1
+## Drawio-Text-Extractor V1.2
 
 A simple JavaScript package to extract text elements from a .drawio file. Support for both Windows and Linux.
 About
