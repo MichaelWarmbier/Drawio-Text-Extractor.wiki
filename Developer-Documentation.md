@@ -21,6 +21,7 @@ Written by Michael Warmbier
 
 `let returnType`: stores the current file type to be returned by the program (intended data: `Object.type`). [`type`]<br>
 `let fileName`: stores each file name being used by the program. [`string[]`]<br>
+`let exFolders`: stores the name of each file to be excluded from `-deepscan`. [`string[]`]<br>
 `let totalfiltered`: used to record the total number of values filtered by the RegEx argument. [`Int`]<br>
 `let filteredArgument`: stores the RegEx argument to be used to filter results. [`RegEx`]<br>
 `const tempLabel = '[FILE LABEL]: `: Used for separating the results by file. <br>
