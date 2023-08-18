@@ -4,6 +4,9 @@
 ### `-deepscan`: scan _all_ files within the filesystem starting at the specified folder and returns result of all data.
 ### `-f`: allows you to use regex to filter results.
 ### `-l`: labels results and organizes them by file.
+### `-rd`: removes all duplicates from extraction and only retrieves one copy of each.
+### `-fd`: find all duplicates and retrieves a list of each one.
+### `-ex <folder1> <folder2> ..`: excludes folders from `-deepscan`. 
 
 <br><hr><br>
 
